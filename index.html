@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="MindCare - เกมสั้นและบทความบำบัดใจ ช่วยผ่อนคลายอารมณ์และฝึกสติ" />
+  <meta name="theme-color" content="#a3d5c3" />
+  <title>MindCare - เกมสั้นและบทความบำบัดใจ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* 🌿 ฟอนต์และโทนสีหลัก */
+    :root {
+      --main-color: #81b29a;
+      --accent-color: #e07a5f;
+      --bg-color: #f7faf9;
+      --text-color: #333;
+      --card-shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      overflow-x: hidden;
+    }
+
+    /* 🌊 พื้นหลังเคลื่อนไหว */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(120deg, #a3d5c3 0%, #f6faf9 100%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 70%),
+                  radial-gradient(circle at 70% 70%, rgba(255,255,255,0.3), transparent 70%);
+      animation: moveWaves 12s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes moveWaves {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-5%, -3%) scale(1.05); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* 🪷 ส่วนหัว */
+    header.site-header {
+      text-align: center;
+      background: var(--main-color);
+      color: white;
+      padding: 2em 0 1.2em;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 0 0 40px 40px;
+    }
+
+    header h1 {
+      font-weight: 600;
+      font-size: 2em;
+      margin-bottom: 0.3em;
+    }
+
+    header p {
+      font-size: 1em;
+      opacity: 0.9;
+    }
+
+    /* 🧘‍♀️ เนื้อหา */
+    .container {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px var(--card-shadow);
+      padding: 1.5em;
+      margin-bottom: 1.5em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    /* 🎮 ปุ่ม */
+    button {
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0.6em 1.2em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1em;
+      margin-top: 0.6em;
+    }
+
+    button:hover {
+      background: #cf6650;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* 🫧 อินพุต */
+    textarea, select {
+      width: 100%;
+      padding: 0.8em;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 0.5em;
+      font-family: 'Prompt', sans-serif;
+      resize: vertical;
+    }
+
+    /* 🌬 Breathing Game */
+    .breath-display {
+      font-size: 1.3em;
+      text-align: center;
+      margin-top: 0.8em;
+      padding: 0.6em;
+      background: #eef6f4;
+      border-radius: 10px;
+    }
+
+    /* 🎨 Color Match */
+    .color-area {
+      display: flex;
+      justify-content: center;
+      gap: 1em;
+      margin-top: 0.8em;
+    }
+
+    .color-area div {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-area div:hover {
+      transform: scale(1.1);
+    }
+
+    /* 🧩 Puzzle */
+    .puzzle-area {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 0.8em;
+    }
+
+    .puzzle-area div {
+      background: var(--main-color);
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 10px;
+      line-height: 60px;
+      cursor: grab;
+    }
+
+    /* ⚖️ ส่วนท้าย */
+    footer.site-footer {
+      text-align: center;
+      font-size: 0.9em;
+      background: var(--main-color);
+      color: white;
+      padding: 1.2em;
+      margin-top: 2em;
+      border-top: 4px solid #6a9d84;
+      border-radius: 40px 40px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>MindCare</h1>
+    <p class="tagline">ดูแลใจด้วยเกมสั้น ๆ และบทความบำบัดใจ</p>
+  </header>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <h2>ยินดีต้อนรับ</h2>
+      <p>MindCare ออกแบบมาเพื่อให้คุณได้ฝึกผ่อนคลาย จัดการอารมณ์ และรับคำแนะนำสั้น ๆ ในการดูแลสุขภาพจิต</p>
+    </section>
+
+    <section id="games" class="card">
+      <h2>เล่นเกมสั้น ๆ</h2>
+      <div class="games-grid">
+        <div class="game" id="breathing">
+          <h3>1. Breathing (หายใจผ่อนคลาย)</h3>
+          <p>ฝึกหายใจแบบ 4-4-4 ช่วยลดความตึงเครียดใน 1-2 นาที</p>
+          <button id="start-breath">เริ่มหายใจ</button>
+          <div id="breath-display" class="breath-display">พร้อม</div>
+        </div>
+
+        <div class="game" id="color-match">
+          <h3>2. Color Match (จับคู่สี)</h3>
+          <p>คลิกสีที่ตรงกับชื่อภายใน 30 วินาที</p>
+          <button id="start-color">เริ่มเกม</button>
+          <div id="color-area" class="color-area"></div>
+          <div id="color-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles" class="card">
+      <h2>บทความบำบัดใจ</h2>
+      <article class="article">
+        <h3>การฝึกหายใจเพื่อคลายความเครียด</h3>
+        <p>การฝึกหายใจช่วยลดความเครียดได้อย่างรวดเร็ว ลองฝึกแบบ 4-4-4: สูดเข้า 4 วินาที อม 4 วินาที แล้วปล่อย 4 วินาที</p>
+      </article>
+      <article class="article">
+        <h3>เทคนิคการตั้งเป้าหมายเชิงบวก</h3>
+        <p>ตั้งเป้าหมายเล็ก ๆ ที่เป็นไปได้ เพื่อสร้างความสำเร็จสะสม และเพิ่มพลังใจ</p>
+      </article>
+      <article class="article">
+        <h3>การเขียนบันทึกอารมณ์</h3>
+        <p>จดบันทึกอารมณ์วันละไม่กี่บรรทัด ช่วยให้มองเห็นแนวโน้มและจุดที่ควรปรับปรุง</p>
+      </article>
+    </section>
+
+    <section id="mood-journal" class="card">
+      <h2>บันทึกอารมณ์ (ตัวอย่าง)</h2>
+      <p>เลือกอารมณ์วันนี้และเขียนข้อความสั้น ๆ</p>
+      <select id="mood-select">
+        <option value="">-- เลือกอารมณ์ --</option>
+        <option value="ดีใจ">ดีใจ</option>
+        <option value="เศร้า">เศร้า</option>
+        <option value="กังวล">กังวล</option>
+        <option value="เครียด">เครียด</option>
+        <option value="สงบ">สงบ</option>
+      </select>
+      <textarea id="mood-note" placeholder="เขียนบันทึกสั้น ๆ (ไม่เกิน 200 ตัวอักษร)"></textarea>
+      <button id="save-mood">บันทึก</button>
+      <div id="mood-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MindCare - เครื่องมือเบื้องต้นเท่านั้น หากมีปัญหาสุขภาพจิตรุนแรง โปรดติดต่อผู้เชี่ยวชาญ</p>
+  </footer>
+
+  <script>
+    // 🌬 Breathing Exercise
+    const breathBtn = document.getElementById("start-breath");
+    const breathDisplay = document.getElementById("breath-display");
+
+    if (breathBtn) {
+      breathBtn.addEventListener("click", () => {
+        const steps = ["สูดเข้า...", "กลั้นไว้...", "ปล่อยออก...", "พัก..."];
+        let i = 0;
+        breathDisplay.textContent = "เริ่มหายใจ...";
+        const loop = setInterval(() => {
+          breathDisplay.textContent = steps[i];
+          i++;
+          if (i === steps.length) i = 0;
+        }, 4000);
+        setTimeout(() => clearInterval(loop), 24000);
+      });
+    }
+
+    // 🎨 Color Match
+    const colors = ["แดง", "เขียว", "น้ำเงิน", "เหลือง"];
+    const colorArea = document.getElementById("color-area");
+    const colorResult = document.getElementById("color-result");
+    const colorBtn = document.getElementById("start-color");
+
+    if (colorBtn) {
+      colorBtn.addEventListener("click", () => {
+        colorArea.innerHTML = "";
+        const target = colors[Math.floor(Math.random() * colors.length)];
+        colorResult.textContent = `เลือกสี: ${target}`;
+        colors.forEach(c => {
+          const div = document.createElement("div");
+          div.style.background = c === "แดง" ? "red" :
+                                 c === "เขียว" ? "green" :
+                                 c === "น้ำเงิน" ? "blue" : "gold";
+          div.addEventListener("click", () => {
+            if (c === target) colorResult.textContent = "✅ ถูกต้อง!";
+            else colorResult.textContent = "❌ ลองอีกครั้ง!";
+          });
+          colorArea.appendChild(div);
+        });
+      });
+    }
+
+    // 🧩 Mood Journal
+    const moodSelect = document.getElementById("mood-select");
+    const moodNote = document.getElementById("mood-note");
+    const moodSave = document.getElementById("save-mood");
+    const moodList = document.getElementById("mood-list");
+
+    if (moodSave) {
+      moodSave.addEventListener("click", () => {
+        const mood = moodSelect.value;
+        const note = moodNote.value.trim();
+        if (!mood || !note) return alert("กรุณาเลือกอารมณ์และเขียนบันทึกสั้น ๆ");
+        const div = document.createElement("div");
+        div.className = "mood-item";
+        div.style.padding = "0.5em 0";
+        div.innerHTML = `<strong>${mood}:</strong> ${note}`;
+        moodList.prepend(div);
+        moodSelect.value = "";
+        moodNote.value = "";
+      });
+    }
+  </script>
+</body>
+</html>
